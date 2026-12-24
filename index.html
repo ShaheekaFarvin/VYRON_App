@@ -91,6 +91,7 @@
       width: 100%;
       max-width: 430px;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0 auto;
       background: #060709;
       position: relative;
@@ -98,18 +99,39 @@
       display: flex;
       flex-direction: column;
     }
+    /* Desktop / tablet: show a phone-shaped frame that always fits the window height */
     @media (min-width: 640px) {
       .phone-frame {
-        min-height: 844px;
-        height: 844px;
+        min-height: 0;
+        height: min(844px, calc(100vh - 6.5rem));
+        height: min(844px, calc(100dvh - 6.5rem));
+        min-height: 560px;
         border-radius: 42px;
         border: 1.5px solid rgba(232, 182, 71, 0.24);
         box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(232, 182, 71, 0.08);
       }
     }
+    /* Hero banners scale with the screen instead of a fixed 360px */
+    .hero-block {
+      height: clamp(220px, 42dvh, 360px);
+      height: clamp(220px, 42vh, 360px);
+    }
+    /* Short phones (e.g. 667px-tall devices) get tighter vertical spacing */
+    @media (max-height: 700px) {
+      .hero-block { height: clamp(200px, 36vh, 280px); }
+    }
+    /* Very narrow phones (≤360px wide) */
+    @media (max-width: 360px) {
+      .phone-frame h1 { letter-spacing: 0.18em; }
+      .phone-frame .text-5xl { font-size: 2.6rem; line-height: 1; }
+      .phone-frame .text-2xl { font-size: 1.35rem; }
+      .phone-frame .gap-3 { gap: 0.5rem; }
+      .phone-frame .px-5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    }
     .screen {
       display: none;
       flex: 1;
+      min-height: 0;
       overflow-y: auto;
       position: relative;
     }
@@ -256,7 +278,7 @@
     <!-- 3. HOME SCREEN -->
     <section id="scr-home" class="screen pb-24">
       <!-- Powerful Full-Visibility 2K Warrior Hero -->
-      <div class="relative w-full h-[360px] shrink-0 overflow-hidden">
+      <div class="relative w-full hero-block shrink-0 overflow-hidden">
         <img src="./assets/home-warrior.jpg" alt="VYRON Warrior Hero" class="absolute inset-0 w-full h-full object-cover object-top" />
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-[#060709]"></div>
         <div class="relative z-10 h-full flex flex-col justify-between px-5 pt-6 pb-5">
