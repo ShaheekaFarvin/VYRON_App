@@ -272,6 +272,56 @@
     button[data-go="analytics"]:hover { border-color: rgba(79, 139, 255, 0.55); }
     button[data-go="analytics"] .tile-art { border-bottom-color: rgba(79, 139, 255, 0.4); }
     #homeHabitsRatio, #homeProgressPct { color: #9DBCFF; }
+    /* ===== THEME: Royal Sapphire + Gold ===== */
+    body {
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(79, 139, 255, 0.30) 0%, transparent 55%),
+        radial-gradient(ellipse at 100% 110%, rgba(232, 182, 71, 0.14) 0%, transparent 50%),
+        #03050F;
+    }
+    .phone-frame {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(79, 139, 255, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 100% 100%, rgba(232, 182, 71, 0.08) 0%, transparent 45%),
+        #05071A;
+    }
+    @media (min-width: 640px) {
+      .phone-frame {
+        background-image:
+          radial-gradient(circle at 12% 0%, rgba(79, 139, 255, 0.16) 0%, transparent 42%),
+          radial-gradient(circle at 100% 100%, rgba(232, 182, 71, 0.08) 0%, transparent 45%),
+          linear-gradient(#05071A, #05071A),
+          linear-gradient(135deg, #CFE0FF, #4F8BFF 40%, #1E3A8A 70%, #4F8BFF);
+      }
+    }
+    .screen .text-zinc-400 { color: #A9B8D9 !important; }
+    .screen .text-zinc-500 { color: #7A8BB0 !important; }
+    .screen .text-amber-200 { color: #DCE6FF !important; }
+    .screen h1, .screen h2.text-white {
+      background: linear-gradient(180deg, #FFFFFF 0%, #DCE6FF 50%, #7FA6FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .obsidian-card {
+      background:
+        linear-gradient(180deg, rgba(30, 58, 138, 0.38) 0%, rgba(7, 12, 34, 0.96) 42%),
+        #070B22;
+      border: 1px solid rgba(127, 166, 255, 0.30);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(220, 230, 255, 0.10), 0 0 24px rgba(79, 139, 255, 0.12);
+    }
+    .obsidian-card::before {
+      background: linear-gradient(90deg, transparent, #9DBCFF, #E8B647, transparent);
+    }
+    .screen [data-lucide] { color: #E8B647; }
+    #bottomNav {
+      background: linear-gradient(180deg, rgba(12, 20, 52, 0.96), rgba(3, 5, 15, 0.98));
+      border-image: linear-gradient(90deg, transparent, #7FA6FF, #E8B647, #7FA6FF, transparent) 1;
+      box-shadow: 0 -10px 30px rgba(79, 139, 255, 0.14);
+    }
+    #bottomNav .bnav { color: #A9B8D9; }
+    #bottomNav .bnav:hover, #bottomNav .bnav.active { color: #DCE6FF; text-shadow: 0 0 10px rgba(127, 166, 255, 0.7); }
+    .tile-art { border-bottom-color: rgba(127, 166, 255, 0.35); }
   </style>
 </head>
 <body class="flex flex-col items-center justify-center sm:py-6 sm:px-4">
