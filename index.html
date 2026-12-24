@@ -11,6 +11,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600;700&family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script>
@@ -358,6 +359,93 @@
     }
     #bottomNav .bnav:hover, #bottomNav .bnav.active { color: #FFFFFF !important; text-shadow: 0 0 10px rgba(255, 59, 71, 0.7) !important; }
     .phone-frame { border-radius: 42px; }
+    /* ===== THEME: Crimson Runway (red glow, wide geometric type, glass pills) ===== */
+    body {
+      background:
+        radial-gradient(ellipse at 50% -8%, rgba(255, 42, 61, 0.55) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 60%, rgba(180, 10, 25, 0.22) 0%, transparent 60%),
+        #0A0102 !important;
+    }
+    .phone-frame {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 42, 61, 0.45) 0%, transparent 46%),
+        linear-gradient(180deg, #3A0609 0%, #14020390 40%, #080102 100%),
+        #0A0102 !important;
+    }
+    @media (min-width: 640px) {
+      .phone-frame {
+        background-image:
+          radial-gradient(circle at 50% 0%, rgba(255, 42, 61, 0.45) 0%, transparent 46%),
+          linear-gradient(180deg, #3A0609 0%, #140203 40%, #080102 100%),
+          linear-gradient(#0A0102, #0A0102),
+          linear-gradient(135deg, #FFFFFF, #FF2A3D 45%, #5A0A10 70%, #FF2A3D) !important;
+      }
+    }
+    /* faint vertical column lines, like the reference grid */
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent calc(33.33% - 0.5px), rgba(255,255,255,0.08) calc(33.33% - 0.5px), rgba(255,255,255,0.08) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px)),
+        linear-gradient(90deg, transparent calc(66.66% - 0.5px), rgba(255,255,255,0.08) calc(66.66% - 0.5px), rgba(255,255,255,0.08) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+    }
+    .screen { z-index: 1; }
+    /* wide, thin geometric display type */
+    .font-display, .screen h1, .screen h2.text-white, h1.font-display {
+      font-family: 'Michroma', 'Inter', system-ui, sans-serif !important;
+      font-weight: 400 !important;
+      letter-spacing: 0.06em !important;
+    }
+    .screen h2.text-white { font-size: 1.35rem; }
+    .screen .text-zinc-400 { color: #C9B3B6 !important; }
+    .screen .text-zinc-500 { color: #9C8285 !important; }
+    .text-amber-100 { color: #FFFFFF !important; }
+    .text-amber-200 { color: #F7E6E8 !important; }
+    .text-amber-300, .text-amber-400, .text-amber-500 { color: #FF4D5E !important; }
+    [class*="border-amber"] { border-color: rgba(255, 42, 61, 0.45) !important; }
+    .obsidian-card {
+      background: linear-gradient(180deg, rgba(42, 6, 10, 0.75) 0%, rgba(14, 2, 4, 0.92) 100%) !important;
+      border: 1px solid rgba(255, 42, 61, 0.35) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 42, 61, 0.14) !important;
+      backdrop-filter: blur(6px);
+    }
+    .obsidian-card::before {
+      background: linear-gradient(90deg, transparent, #FF2A3D, transparent) !important;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #FF2A3D 0%, #C0101F 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 10px 28px rgba(255, 42, 61, 0.45) !important;
+      border-radius: 999px !important;
+    }
+    .gold-text {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFD0D4 60%, #FF2A3D 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+    }
+    /* glass pill bottom navigation, like the reference's pill nav */
+    #bottomNav {
+      inset-x: 12px !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 14px !important;
+      height: 4.25rem !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.10) !important;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      border-image: none !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+    }
+    #bottomNav .bnav { color: #FFFFFF !important; opacity: 0.75; }
+    #bottomNav .bnav:hover, #bottomNav .bnav.active { opacity: 1; text-shadow: 0 0 10px rgba(255, 42, 61, 0.8) !important; }
+    .screen [data-lucide] { color: #FF4D5E !important; }
+    .screen .pb-24 { padding-bottom: 7rem !important; }
   </style>
 </head>
 <body class="flex flex-col items-center justify-center sm:py-6 sm:px-4">
