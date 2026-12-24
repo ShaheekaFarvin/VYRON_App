@@ -156,6 +156,102 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ===== Gold Luxe layer: richer gold across every screen ===== */
+    body {
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(232, 182, 71, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 110%, rgba(184, 127, 30, 0.16) 0%, transparent 50%),
+        #050608;
+    }
+    .phone-frame {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(232, 182, 71, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(242, 201, 99, 0.08) 0%, transparent 45%),
+        #060709;
+    }
+    @media (min-width: 640px) {
+      .phone-frame {
+        border: 1.5px solid transparent;
+        background-clip: padding-box, border-box;
+        background-origin: padding-box, border-box;
+        background-image:
+          radial-gradient(circle at 15% 0%, rgba(232, 182, 71, 0.12) 0%, transparent 40%),
+          radial-gradient(circle at 100% 100%, rgba(242, 201, 99, 0.08) 0%, transparent 45%),
+          linear-gradient(#060709, #060709),
+          linear-gradient(135deg, #FDEBB7, #E8B647 40%, #8A5F16 70%, #E8B647);
+      }
+    }
+
+    /* Warm secondary text so grey doesn't dull the gold palette */
+    .screen .text-zinc-400 { color: #C9B98E !important; }
+    .screen .text-zinc-500 { color: #A8976A !important; }
+    .screen .text-amber-200 { color: #FDEBB7 !important; }
+
+    /* Headings: champagne-to-gold gradient */
+    .screen h1, .screen h2.text-white {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDEBB7 55%, #E8B647 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Cards: gold hairline on top, gold edge glow */
+    .obsidian-card {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(40, 32, 16, 0.55) 0%, rgba(9, 10, 12, 0.96) 42%),
+        #0A0B0D;
+      border: 1px solid rgba(232, 182, 71, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(253, 235, 183, 0.10), 0 0 22px rgba(232, 182, 71, 0.08);
+    }
+    .obsidian-card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FDEBB7, #E8B647, transparent);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Gold icons everywhere (not on the nav, which has its own states) */
+    .screen [data-lucide] { color: #E8B647; }
+    .screen button [data-lucide] { filter: drop-shadow(0 0 6px rgba(232, 182, 71, 0.35)); }
+
+    /* Buttons: shimmer sweep on hover/tap */
+    .gold-btn { position: relative; overflow: hidden; }
+    .gold-btn::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: -60%;
+      width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: goldShimmer 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes goldShimmer {
+      0%, 60% { left: -60%; }
+      100% { left: 130%; }
+    }
+    .gold-pill { box-shadow: 0 0 28px rgba(232, 182, 71, 0.35), inset 0 0 16px rgba(232, 182, 71, 0.12); }
+
+    /* Gold divider lines */
+    .screen hr, .screen .divide-white\/10 > * + * {
+      border-color: rgba(232, 182, 71, 0.22) !important;
+    }
+
+    /* Bottom nav: gold top rule and gold active glow */
+    #bottomNav {
+      background: linear-gradient(180deg, rgba(20, 16, 8, 0.96), rgba(0, 0, 0, 0.98));
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(90deg, transparent, #E8B647, #FDEBB7, #E8B647, transparent) 1;
+      box-shadow: 0 -10px 30px rgba(232, 182, 71, 0.10);
+    }
+    #bottomNav .bnav { color: #C9B98E; }
+    #bottomNav .bnav:hover, #bottomNav .bnav.active { color: #FDEBB7; text-shadow: 0 0 10px rgba(232, 182, 71, 0.6); }
+
   </style>
 </head>
 <body class="flex flex-col items-center justify-center sm:py-6 sm:px-4">
