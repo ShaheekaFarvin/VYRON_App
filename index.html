@@ -26,9 +26,9 @@
           colors: {
             gold: {
               200: '#FFD5D8',
-              300: '#F5D57E',
+              300: '#FF8A92',
               400: '#E11D2A',
-              500: '#CA9327',
+              500: '#C81E2A',
               600: '#6B0A12',
             }
           }
@@ -187,7 +187,7 @@
 
     /* Warm secondary text so grey doesn't dull the gold palette */
     .screen .text-zinc-400 { color: #B5B5BE !important; }
-    .screen .text-zinc-500 { color: #A8976A !important; }
+    .screen .text-zinc-500 { color: #9C8285 !important; }
     .screen .text-amber-200 { color: #FFD5D8 !important; }
 
     /* Headings: champagne-to-gold gradient */
@@ -446,6 +446,18 @@
     #bottomNav .bnav:hover, #bottomNav .bnav.active { opacity: 1; text-shadow: 0 0 10px rgba(255, 42, 61, 0.8) !important; }
     .screen [data-lucide] { color: #FF4D5E !important; }
     .screen .pb-24 { padding-bottom: 7rem !important; }
+    /* ===== Gold removal pass: every remaining gold tone becomes crimson ===== */
+    .gold-flow-bar {
+      background: linear-gradient(180deg, #FFD5D8 0%, #FF3B47 35%, #C0101F 80%, rgba(192, 16, 31, 0.15) 100%) !important;
+      box-shadow: 0 0 14px rgba(255, 42, 61, 0.6), 0 0 4px rgba(255, 213, 216, 0.6) !important;
+    }
+    .border-t-amber-300, [class*="fill-amber"], .fill-amber-300 { border-top-color: #FF4D5E !important; fill: #FF4D5E !important; }
+    .eclipse-btn { box-shadow: 0 0 0 2px rgba(255, 42, 61, 0.7), 0 0 24px rgba(255, 42, 61, 0.5) !important; }
+    .gold-pill, .gold-pill * { color: #FFFFFF !important; }
+    /* Photos carry golden light: rotate their hue into the crimson palette */
+    img[src*="warrior"], img[src*="eclipse"], img[src*="crest"] {
+      filter: hue-rotate(-50deg) saturate(1.15) brightness(0.95);
+    }
   </style>
 </head>
 <body class="flex flex-col items-center justify-center sm:py-6 sm:px-4">
@@ -472,7 +484,7 @@
       <div class="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10"></div>
       <div class="relative z-10 flex-1 flex flex-col items-center justify-end pb-14 px-8 text-center">
         <!-- Custom Gold V Logo -->
-        <svg viewBox="0 0 80 72" class="w-16 h-14 mb-2 drop-shadow-[0_0_20px_rgba(232,182,71,0.55)]" fill="none">
+        <svg viewBox="0 0 80 72" class="w-16 h-14 mb-2 drop-shadow-[0_0_20px_rgba(225,29,42,0.55)]" fill="none">
           <path d="M12 10L40 64L68 10L56 10L40 42L24 10H12Z" fill="url(#vLogoGrad)" />
           <path d="M29 10L40 31L51 10" stroke="#FFD5D8" stroke-width="2.5" stroke-linecap="round" />
           <path d="M6 16L18 16M62 16L74 16" stroke="#E11D2A" stroke-width="2" stroke-linecap="round" />
@@ -498,7 +510,7 @@
 
       <div class="relative z-10 flex-1 flex flex-col justify-between px-6 pt-14 pb-8">
         <div class="flex flex-col items-center text-center mb-6">
-          <svg viewBox="0 0 80 72" class="w-12 h-11 mb-1.5 drop-shadow-[0_0_16px_rgba(232,182,71,0.5)]" fill="none">
+          <svg viewBox="0 0 80 72" class="w-12 h-11 mb-1.5 drop-shadow-[0_0_16px_rgba(225,29,42,0.5)]" fill="none">
             <path d="M12 10L40 64L68 10L56 10L40 42L24 10H12Z" fill="url(#vLogoGrad2)" />
             <defs>
               <linearGradient id="vLogoGrad2" x1="12" y1="10" x2="68" y2="64" gradientUnits="userSpaceOnUse">
@@ -648,7 +660,7 @@
         <div class="my-auto flex flex-col items-center justify-center text-center py-2">
           <div class="relative w-52 h-52 flex items-center justify-center rounded-full bg-black/35 backdrop-blur-[2px]">
             <svg class="w-52 h-52 -rotate-90" viewBox="0 0 220 220">
-              <circle cx="110" cy="110" r="98" stroke="rgba(232,182,71,0.2)" stroke-width="4" fill="none" />
+              <circle cx="110" cy="110" r="98" stroke="rgba(225,29,42,0.2)" stroke-width="4" fill="none" />
               <circle id="focusRingCircle" cx="110" cy="110" r="98" stroke="url(#focusRingGrad)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0" style="filter: drop-shadow(0 0 10px rgba(245,213,126,0.75)); transition: stroke-dashoffset 0.6s linear;" />
               <defs>
                 <linearGradient id="focusRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -660,7 +672,7 @@
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
               <i data-lucide="crown" class="w-5 h-5 text-amber-300 fill-amber-300/80 mb-1.5"></i>
-              <div id="focusDisplay" class="text-5xl font-semibold text-white tracking-wider tabular-nums drop-shadow-[0_0_20px_rgba(232,182,71,0.5)]">25:00</div>
+              <div id="focusDisplay" class="text-5xl font-semibold text-white tracking-wider tabular-nums drop-shadow-[0_0_20px_rgba(225,29,42,0.5)]">25:00</div>
               <div id="focusStateLabel" class="text-[11px] text-amber-200/90 tracking-[0.18em] uppercase mt-1.5">Focus Time</div>
             </div>
           </div>
@@ -833,7 +845,7 @@
       </div>
 
       <div class="px-5 flex flex-col items-center text-center">
-        <img src="./assets/crest-v.jpg" alt="Winged Gold V Crest" class="w-60 h-60 object-contain drop-shadow-[0_0_28px_rgba(232,182,71,0.3)]" />
+        <img src="./assets/crest-v.jpg" alt="Winged Gold V Crest" class="w-60 h-60 object-contain drop-shadow-[0_0_28px_rgba(225,29,42,0.3)]" />
         <h3 class="text-xl font-bold text-white mt-1">The Focus Warrior</h3>
         <p class="text-xs text-zinc-400 mt-1">Complete 7 days of focus streak</p>
 
@@ -1183,8 +1195,8 @@
         if (lineChart) lineChart.destroy();
         const ctx = lc.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, 0, 150);
-        g.addColorStop(0, 'rgba(232,182,71,0.34)');
-        g.addColorStop(1, 'rgba(232,182,71,0)');
+        g.addColorStop(0, 'rgba(225,29,42,0.34)');
+        g.addColorStop(1, 'rgba(225,29,42,0)');
         lineChart = new Chart(ctx, {
           type: 'line',
           data: { labels: cfg.labels, datasets: [{ data: cfg.line, borderColor: '#E11D2A', borderWidth: 2, backgroundColor: g, fill: true, tension: 0.35, pointRadius: 3.5, pointBackgroundColor: '#FFD5D8' }] },
@@ -1207,7 +1219,7 @@
         bgGrad.addColorStop(0, '#FFE3E5');
         bgGrad.addColorStop(0.35, '#FF4D57');
         bgGrad.addColorStop(0.75, '#A8121D');
-        bgGrad.addColorStop(1, 'rgba(184,127,30,0.12)');
+        bgGrad.addColorStop(1, 'rgba(142,13,22,0.12)');
         const glowPlugin = {
           id: 'goldGlow',
           beforeDatasetsDraw(chart) {
