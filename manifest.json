@@ -1,0 +1,9 @@
+{
+  "name": "VYRON — Master Yourself. Build Your Legacy.",
+  "short_name": "VYRON",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050608",
+  "theme_color": "#050608",
+  "icons": [{ "src": "./assets/crest-v.jpg", "sizes": "1024x1024", "type": "image/jpeg" }]
+}
